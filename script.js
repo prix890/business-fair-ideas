@@ -90,7 +90,8 @@ const VIS=[["Entrepreneurship","🌱","Spot opportunities and turn ideas into ac
 const FLOW=[["Imagine","Pick an idea"],["Plan","Budget and brand"],["Build","Make the product"],["Sell","Serve customers"],["Reflect","Profit and feedback"]];
 
 /* ---------- RENDER ---------- */
-const card=(n,i,d,rows)=>`<article class="card rv" tabindex="0"><div class="ct"><span class="ic">${i}</span><h3>${n}</h3></div><p>${d}</p>${rows?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl><button class="more" tabindex="-1">Tap for details</button>`:""}</article>`;
+const art=(n,i)=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<div class="art" style="--h:${h}"><i></i><i></i><i></i><span>${i}</span></div>`};
+const card=(n,i,d,rows)=>`<article class="card rv" tabindex="0">${art(n,i)}<div class="ct"><span class="ic">${i}</span><h3>${n}</h3></div><p>${d}</p>${rows?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl><button class="more" tabindex="-1">Tap for details</button>`:""}</article>`;
 const put=(id,h)=>$(id).innerHTML=h;
 put("#g-vision",VIS.map(v=>card(v[0],v[1],v[2])).join(""));
 put("#g-concepts",CONCEPTS.map(c=>card(c[0],c[1],c[2],CL.map((l,k)=>[l,c[3][k]]))).join(""));
@@ -152,3 +153,30 @@ let li=0;setInterval(()=>{if(RM){$$("#flow li").forEach(l=>l.classList.add("lit"
 /* loader */
 addEventListener("load",()=>{setTimeout(()=>{$("#ld").classList.add("off");count()},RM?0:700)});
 setTimeout(()=>{$("#ld").classList.add("off")},4000);
+
+/* ===== v3: 3D wireframe globe, tilt, parallax ===== */
+(function(){
+ $(".logo").textContent="BUSINESS WORLD EXPO";
+ const orb=$(".orb"),cv=document.createElement("canvas");orb.appendChild(cv);const c=cv.getContext("2d");if(!c)return;
+ const S=300,dpr=Math.min(devicePixelRatio||1,2);cv.width=cv.height=S*dpr;c.scale(dpr,dpr);
+ let a=0,tx=0,vis=true;const N=[];
+ for(let i=0;i<26;i++){const u=Math.random()*2-1,t=Math.random()*6.283,r=Math.sqrt(1-u*u);N.push([r*Math.cos(t),u,r*Math.sin(t),Math.random()<.25])}
+ const P=(x,y,z,b)=>{const X=x*Math.cos(a)+z*Math.sin(a);let Z=-x*Math.sin(a)+z*Math.cos(a);const Y=y*Math.cos(b)-Z*Math.sin(b);Z=y*Math.sin(b)+Z*Math.cos(b);const k=1/(1-Z*.25);return[150+X*110*k,150+Y*110*k,Z]};
+ function ring(f,b){let p=null;for(let i=0;i<=48;i++){const q=P(...f(i/48*6.2832),b);if(p){c.strokeStyle="rgba(34,230,255,"+(.1+.4*(q[2]+1)/2)+")";c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke()}p=q}}
+ function draw(){const b=.4+tx;c.clearRect(0,0,S,S);
+  const g=c.createRadialGradient(150,150,20,150,150,140);g.addColorStop(0,"rgba(47,123,255,.25)");g.addColorStop(1,"rgba(47,123,255,0)");c.fillStyle=g;c.beginPath();c.arc(150,150,140,0,7);c.fill();c.lineWidth=1;
+  for(let l=-60;l<=60;l+=30){const y=Math.sin(l*Math.PI/180),r=Math.cos(l*Math.PI/180);ring(t=>[r*Math.cos(t),y,r*Math.sin(t)],b)}
+  for(let m=0;m<6;m++){const ph=m*Math.PI/6;ring(t=>[Math.cos(t)*Math.cos(ph),Math.sin(t),Math.cos(t)*Math.sin(ph)],b)}
+  const Q=N.map(n=>P(n[0],n[1],n[2],b));
+  c.strokeStyle="rgba(245,196,81,.35)";for(let i=0;i<N.length-1;i+=2){if(Q[i][2]>0&&Q[i+1][2]>0){c.beginPath();c.moveTo(Q[i][0],Q[i][1]);c.lineTo(Q[i+1][0],Q[i+1][1]);c.stroke()}}
+  Q.forEach((q,i)=>{if(q[2]<-.1)return;c.fillStyle=N[i][3]?"#f5c451":"#22e6ff";c.beginPath();c.arc(q[0],q[1],2+q[2]*1.5,0,7);c.fill()})}
+ draw();if(RM)return;
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(orb);
+ addEventListener("pointermove",e=>{tx=(e.clientY/innerHeight-.5)*.3},{passive:true});
+ (function loop(){if(vis&&!document.hidden){a+=.005;draw()}requestAnimationFrame(loop)})();
+ addEventListener("scroll",()=>{if(scrollY<innerHeight)orb.style.transform="translateY("+scrollY*.15+"px) scale("+(1-scrollY/3000)+")"},{passive:true});
+ if(matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",e=>{const k=e.target.closest&&e.target.closest(".card");if(!k||k.id)return;const r=k.getBoundingClientRect();k.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");k.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*8+"deg")});
+  document.addEventListener("pointerout",e=>{const k=e.target.closest&&e.target.closest(".card");if(k){k.style.setProperty("--rx","0deg");k.style.setProperty("--ry","0deg")}});
+ }
+})();

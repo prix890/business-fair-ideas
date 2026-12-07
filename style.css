@@ -83,3 +83,28 @@ body.pres canvas{opacity:.6}
 @media(min-width:1000px){#hb{display:none}#pm{display:block}#menu{display:flex;position:static;flex-direction:row;background:none;padding:0;border:0;max-height:none;overflow:visible}#menu a{padding:6px 7px;font-size:12px}.logo{margin-right:0}#q{width:130px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media print{#ld,#bar,#fx,#nav,#ctl,#top,.cta,.scroll,.orb{display:none!important}body{background:#fff;color:#000}.card,.tl li,.stats div{background:#fff;border-color:#999;break-inside:avoid;color:#000}.card dl{display:block!important}.card p,.lead,.sub,.by{color:#333}h1,.fin h2{color:#000;background:none}section{padding:24px 0;display:block!important}.hero{min-height:0}.rv{opacity:1;transform:none}.flow li{opacity:1}}
+
+/* ===== v3: professional 3D look ===== */
+.logo{letter-spacing:.14em;font-size:.82rem}
+.glow{animation:none;box-shadow:0 8px 26px rgba(47,123,255,.4)}
+.btn{letter-spacing:.08em;font-size:.82rem}
+.orb{width:min(300px,72vw);height:min(300px,72vw);margin-bottom:6px}
+.orb i,.orb b{display:none}
+.orb canvas{width:100%;height:100%;display:block}
+.by{letter-spacing:.18em;font-size:.85rem}
+.rv{transform:perspective(900px) rotateX(12deg) translateY(28px)}
+.card{border-radius:14px}
+.ct .ic{display:none}.zinfo .ic{display:inline}
+.art{height:96px;background:linear-gradient(135deg,hsl(var(--h) 55% 28%),hsl(calc(var(--h) + 50) 60% 12%));margin:-18px -18px 14px;border-radius:14px 14px 0 0;position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);transform:translateX(-100%);animation:sh 6s infinite}
+@keyframes sh{60%,100%{transform:translateX(100%)}}
+.art i{position:absolute;border-radius:50%;background:hsl(calc(var(--h) + 40) 70% 60%/.25);animation:drift 7s ease-in-out infinite}
+.art i:nth-child(1){width:70px;height:70px;left:-12px;top:-24px}
+.art i:nth-child(2){width:44px;height:44px;right:12%;bottom:-14px;animation-delay:-2s}
+.art i:nth-child(3){width:22px;height:22px;right:30%;top:12px;border-radius:5px;animation-delay:-4s}
+@keyframes drift{50%{translate:14px -10px;scale:1.2}}
+.art span{position:absolute;inset:0;margin:auto;width:58px;height:58px;display:grid;place-items:center;font-size:30px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);filter:none;animation:none;transform:perspective(300px) rotateY(-18deg) rotateX(8deg);transition:transform .5s;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.card:hover .art span{transform:perspective(300px) rotateY(18deg) rotateX(-8deg) translateZ(10px)}
+.card.rv.in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s,transform .15s,border-color .25s,box-shadow .25s}
+.card:active{scale:.98}
+@media print{.art i{display:none!important}.art{height:44px;background:#eee!important}.art span{display:none}}
