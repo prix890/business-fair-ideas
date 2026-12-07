@@ -108,30 +108,3 @@ body.pres canvas{opacity:.6}
 .card.rv.in{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s,transform .15s,border-color .25s,box-shadow .25s}
 .card:active{scale:.98}
 @media print{.art i{display:none!important}.art{height:44px;background:#eee!important}.art span{display:none}}
-
-/* ===== v4: iOS Liquid Glass ===== */
-body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(47,123,255,.55),transparent 70%),radial-gradient(35% 30% at 80% 20%,rgba(34,230,255,.4),transparent 70%),radial-gradient(40% 35% at 70% 80%,rgba(142,107,255,.45),transparent 70%),radial-gradient(30% 28% at 15% 85%,rgba(245,196,81,.28),transparent 70%);filter:blur(30px);animation:aur 22s ease-in-out infinite alternate}
-@keyframes aur{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08)}}
-[data-theme=light] body::before{opacity:.5}
-#nav,.card,.stats div,.flow li,.tl li,.plan,#ctl,#menu,#sr{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.35)}
-#nav{border-top:0;border-left:0;border-right:0;border-radius:0 0 22px 22px}
-.card,.stats div,.flow li,.tl li,.plan{border-radius:22px}
-#menu{background:rgba(10,19,53,.6)}
-#nav button,#ctl button,#top,#q,.btn:not(.glow){background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.3);border-radius:999px}
-#q{box-shadow:inset 0 2px 6px rgba(0,0,0,.3),inset 0 1px 1px rgba(255,255,255,.3)}
-.glow{background:linear-gradient(135deg,rgba(47,123,255,.92),rgba(34,230,255,.78));color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -2px 6px rgba(0,60,160,.4),0 10px 28px rgba(47,123,255,.45)}
-.plan button{border-radius:20px;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 0 18px color-mix(in srgb,var(--zc) 35%,transparent),0 8px 20px rgba(0,0,0,.3)}
-.plan button.on{box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 26px var(--zc)}
-.card,.stats div,.btn{position:relative}.btn{overflow:hidden}
-.card::after,.stats div::after,.flow li::after,.tl li::after,.btn::after,#nav::after,#top::after,#ctl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(180px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.17),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.1),transparent 28%)}
-.btn:active,#nav button:active,#ctl button:active,#top:active{scale:.94}
-#nav button,#ctl button,.btn,#top{transition:scale .2s cubic-bezier(.3,1.6,.5,1)}
-.card:hover,.card:focus-visible{border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 0 26px rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.45),0 0 24px rgba(34,230,255,.2)}
-[data-theme=light] :is(#nav,.card,.stats div,.flow li,.tl li,.plan,#ctl,#sr){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.45));border-color:rgba(255,255,255,.9);box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(40,90,200,.12),0 10px 30px rgba(30,60,140,.18)}
-[data-theme=light] #menu{background:rgba(255,255,255,.8)}
-[data-theme=light] :is(#nav button,#ctl button,#top,#q,.btn:not(.glow)){background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.5));border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,0 6px 16px rgba(30,60,140,.18)}
-[data-theme=light] .card::after,[data-theme=light] .stats div::after{opacity:.6}
-@media(min-width:1000px){#menu{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(max-width:720px){.card,.stats div,.flow li,.tl li{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
-@media print{body::before{display:none}.card::after,.stats div::after,.flow li::after,.tl li::after{display:none}}

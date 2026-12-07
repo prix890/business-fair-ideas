@@ -180,10 +180,3 @@ setTimeout(()=>{$("#ld").classList.add("off")},4000);
   document.addEventListener("pointerout",e=>{const k=e.target.closest&&e.target.closest(".card");if(k){k.style.setProperty("--rx","0deg");k.style.setProperty("--ry","0deg")}});
  }
 })();
-
-/* ===== v4: liquid glass light that follows finger or mouse ===== */
-(function(){
- const S=".card,.stats div,.flow li,.tl li,.btn,#top,#ctl,#nav";
- const f=e=>{const t=e.target.closest&&e.target.closest(S);if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")};
- document.addEventListener("pointermove",f,{passive:true});document.addEventListener("pointerdown",f,{passive:true});
-})();
